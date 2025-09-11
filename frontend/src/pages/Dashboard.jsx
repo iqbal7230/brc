@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axiosInstance";
-import ProjectForm from "./ProjectForm";
+import ProjectCard from "../components/ProjectCard";
 
 export default function Dashboard() {
   const [projects, setProjects] = useState([]);
@@ -17,13 +17,13 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className="p-6">
+    <div className="max-w-6xl mx-auto p-6">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">My Projects</h1>
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-3xl font-bold text-gray-800">My Projects</h1>
         <button
           onClick={() => navigate("/ProjectForm")}
-          className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg shadow transition"
         >
           + Create Project
         </button>
@@ -31,18 +31,21 @@ export default function Dashboard() {
 
       {/* Project List */}
       {projects.length === 0 ? (
-        <p>No projects found</p>
+        <div className="text-center py-16 bg-gray-50 rounded-lg border border-dashed border-gray-300">
+          <p className="text-gray-500 text-lg">No projects found</p>
+          <button
+            onClick={() => navigate("/ProjectForm")}
+            className="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition"
+          >
+            Create your first project
+          </button>
+        </div>
       ) : (
-        <ul className="space-y-2">
-          {projects.map((p, index) => (
-            <li
-              key={p.id || p._id || index} // ✅ ensures unique key
-              className="border p-3 rounded shadow-sm hover:bg-gray-50"
-            >
-              {p.name}
-            </li>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard key={project._id || project.id} project={project} />
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

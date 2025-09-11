@@ -9,6 +9,7 @@ import Navbar from "./components/Navbar";
 // import ProtectedRoute from "./components/ProtectedRoute";
 import ProjectForm from "./pages/ProjectForm";
 import ProjectDetail from "./pages/ProjectDetail";
+import "./index.css";
 
 function App() {
   return (
@@ -18,8 +19,8 @@ function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/ProjectForm" element={<ProjectForm />} />
-        <Route path="/ProjectDetail" element={<ProjectDetail />} />
+  <Route path="/ProjectForm" element={<ProjectForm />} />
+  <Route path="/projects/:id" element={<ProjectDetail />} />
 
 
         {/* Protected Routes */}
@@ -34,7 +35,6 @@ function App() {
         <Route
           path="/admin"
           element={
-            
               <AdminDashboard />
             
           }
